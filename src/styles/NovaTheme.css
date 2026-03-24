@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap');
+
+.nova-container {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  background: radial-gradient(circle at center, #01010a 20%, #000 80%);
+  overflow: hidden;
+  color: #00eaff;
+  font-family: 'Orbitron', sans-serif;
+  z-index: 50;
+}
+
+/* ─────────────────────────────────────────
+   TOP BAR
+───────────────────────────────────────── */
+.top-left, .top-right, .top-center {
+  position: absolute;
+  top: 15px;
+  font-size: 1.2rem;
+  z-index: 10;
+}
+.top-left { left: 30px; }
+.top-right { right: 30px; }
+.top-center {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.1rem;
+  text-shadow: 0 0 6px #00eaff66;
+}
+.date-display {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: #00ff88;
+  text-shadow: 0 0 4px #00ff8866;
+  z-index: 10;
+}
+
+/* ─────────────────────────────────────────
+   CENTER ORB
+───────────────────────────────────────── */
+.orb-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 400px; height: 400px;
+  border: 2px dashed #00eaff33;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spinRing 20s linear infinite;
+  z-index: 1;
+}
+@keyframes spinRing {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.glow-circle {
+  position: absolute;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #00eaff 30%, #003344 90%);
+  box-shadow: 0 0 50px rgba(0,234,255,0.8), 0 0 80px rgba(0,234,255,0.4);
+  z-index: 3;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: breathe 4s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: 0.8; }
+  50%       { transform: translate(-50%, -50%) scale(1.1); opacity: 1;   }
+}
+
+/* ─────────────────────────────────────────
+   AUDIO BARS
+───────────────────────────────────────── */
+.audio-bars {
+  position: absolute;
+  bottom: 100px;
+  display: flex;
+  gap: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+.bar {
+  width: 6px;
+  height: 20px;
+  background: #00eaff;
+  border-radius: 2px;
+  animation: pulse 1s infinite alternate;
+}
+.bar:nth-child(1) { animation-delay: 0s;   }
+.bar:nth-child(2) { animation-delay: 0.1s; }
+.bar:nth-child(3) { animation-delay: 0.2s; }
+.bar:nth-child(4) { animation-delay: 0.3s; }
+.bar:nth-child(5) { animation-delay: 0.4s; }
+@keyframes pulse {
+  0%   { height: 10px; opacity: 0.4; }
+  100% { height: 40px; opacity: 1;   }
+}
+
+/* ─────────────────────────────────────────
+   COMMAND CENTER
+───────────────────────────────────────── */
+.command-center {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 460px;
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.command-input {
+  flex: 1;
+  min-height: 48px;
+  max-height: 160px;
+  padding: 12px 16px;
+  border: 1px solid #00eaff;
+  background: rgba(0,0,0,0.7);
+  color: #00eaff;
+  font-family: 'Orbitron', sans-serif;
+  outline: none;
+  text-align: left;
+  box-shadow: 0 0 15px #00eaff66;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  resize: none;
+  overflow-y: auto;
+  line-height: 1.5;
+  box-sizing: border-box;
+  field-sizing: content;
+}
+.command-input:focus {
+  box-shadow: 0 0 25px #00eaff99;
+  border-color: #00eaff;
+}
+.command-input::placeholder { color: #00eaff66; }
+.command-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────
+   MIC BUTTON
+───────────────────────────────────────── */
+.mic-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #00eaff;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px #00eaff44;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mic-btn:hover {
+  background: rgba(0, 234, 255, 0.15);
+  box-shadow: 0 0 20px #00eaff88;
+  transform: scale(1.05);
+}
+.mic-btn.mic-active {
+  border-color: #ff3cac;
+  background: rgba(255, 60, 172, 0.2);
+  box-shadow: 0 0 20px rgba(255, 60, 172, 0.6),
+              0 0 40px rgba(255, 60, 172, 0.3);
+  animation: micPulse 0.5s infinite alternate;
+}
+@keyframes micPulse {
+  0%   { transform: scale(1);    }
+  100% { transform: scale(1.15); }
+}
+
+/* ─────────────────────────────────────────
+   SHARED PANEL BASE
+   (used by both left memory panel and right log panel)
+───────────────────────────────────────── */
+.nova-panel {
+  position: absolute;
+  top: 75px;
+  height: calc(100vh - 155px);
+  background: rgba(0, 10, 20, 0.6);
+  border: 1px solid #00eaff55;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.15),
+              inset 0 0 15px rgba(0, 234, 255, 0.08);
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* ─────────────────────────────────────────
+   LEFT PANEL — MEMORY CORE
+───────────────────────────────────────── */
+.left-panel {
+  left: 24px;
+  width: 300px;
+}
+
+.left-panel::-webkit-scrollbar       { width: 4px; }
+.left-panel::-webkit-scrollbar-track { background: transparent; }
+.left-panel::-webkit-scrollbar-thumb { background: #00eaff44; border-radius: 2px; }
+
+.memory-title {
+  color: #00ff88;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-bottom: 1px solid #00eaff33;
+  padding-bottom: 8px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.memory-count {
+  font-size: 0.68rem;
+  color: #00eaff55;
+  border-left: 2px solid #00eaff33;
+  padding-left: 8px;
+  flex-shrink: 0;
+}
+
+.memory-input {
+  flex: 1;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #00eaff33;
+  border-radius: 4px;
+  color: #00eaff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.memory-input:focus {
+  border-color: #00eaff88;
+  box-shadow: 0 0 10px #00eaff22;
+}
+.memory-input::placeholder { color: #00eaff33; }
+
+.memory-add-btn {
+  padding: 8px 12px;
+  background: rgba(0, 234, 255, 0.08);
+  border: 1px solid #00eaff44;
+  border-radius: 4px;
+  color: #00eaff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.memory-add-btn:hover {
+  background: rgba(0, 234, 255, 0.15);
+  box-shadow: 0 0 10px #00eaff33;
+}
+
+.memory-clear-btn {
+  background: transparent;
+  border: 1px solid #ff3cac44;
+  border-radius: 4px;
+  color: #ff3cac88;
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-family: 'Orbitron', sans-serif;
+  transition: border-color 0.2s, color 0.2s;
+}
+.memory-clear-btn:hover {
+  border-color: #ff3cac99;
+  color: #ff3caccc;
+}
+
+.memory-tip {
+  font-size: 0.62rem;
+  color: #00ff8844;
+  border-left: 2px solid #00ff8833;
+  padding-left: 8px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.memory-empty {
+  color: #00eaff22;
+  font-size: 0.72rem;
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.memory-card {
+  background: rgba(0, 234, 255, 0.04);
+  border: 1px solid #00eaff1a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+.memory-card:hover {
+  border-color: #00eaff33;
+  background: rgba(0, 234, 255, 0.07);
+}
+
+.memory-card-text {
+  color: #00eaff;
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.memory-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.memory-card-time {
+  color: #00ff8844;
+  font-size: 0.62rem;
+}
+
+.memory-delete-btn {
+  background: transparent;
+  border: none;
+  color: #ff3cac55;
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.memory-delete-btn:hover { color: #ff3caccc; }
+
+/* ─────────────────────────────────────────
+   RIGHT PANEL — SYSTEM LOG
+───────────────────────────────────────── */
+.right-panel {
+  position: absolute;
+  right: 24px;
+  top: 75px;
+  width: 380px;
+  height: calc(100vh - 155px);
+  background: rgba(0, 10, 20, 0.6);
+  border: 1px solid #00eaff55;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.15),
+              inset 0 0 15px rgba(0, 234, 255, 0.08);
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.right-panel h3 {
+  margin: 0 0 10px 0;
+  color: #00ff88;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-bottom: 1px solid #00eaff33;
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.right-panel::-webkit-scrollbar       { width: 4px; }
+.right-panel::-webkit-scrollbar-track { background: transparent; }
+.right-panel::-webkit-scrollbar-thumb { background: #00eaff44; border-radius: 2px; }
+
+/* ─────────────────────────────────────────
+   MESSAGES
+───────────────────────────────────────── */
+.ai-message {
+  color: #00eaff;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  text-shadow: 0 0 2px #00eaff22;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.user-message {
+  color: #888;
+  font-size: 0.78rem;
+  text-align: right;
+  margin-bottom: -5px;
+}
+
+.system-message {
+  color: #00ff88;
+  font-size: 0.78rem;
+  border-left: 2px solid #00ff8888;
+  padding-left: 10px;
+  opacity: 0.9;
+}
+
+/* ─────────────────────────────────────────
+   PANEL STATE COLORS
+───────────────────────────────────────── */
+.right-panel.listening {
+  border-color: #ff3cac88;
+  box-shadow: 0 0 20px rgba(255, 60, 172, 0.25),
+              inset 0 0 15px rgba(255, 60, 172, 0.08);
+}
+
+.right-panel.speaking {
+  border-color: #00ff8888;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.25),
+              inset 0 0 15px rgba(0, 255, 136, 0.08);
+}
